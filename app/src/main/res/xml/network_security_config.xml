@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Server biasanya di jaringan lokal/WireGuard (http) atau https dengan sertifikat Caddy "tls internal".
+     Untuk https internal, pasang sertifikat CA Caddy di HP (Pengaturan > Keamanan > Instal sertifikat CA); sertifikat pengguna dipercaya di sini. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="user" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>
