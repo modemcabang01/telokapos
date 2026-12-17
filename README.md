@@ -23,3 +23,11 @@ Tidak ada Android SDK di sandbox pembuat, jadi **kode ini belum pernah dikompila
 ## Koneksi
 - Jaringan lokal/WireGuard: `http://IP:8080`. Cleartext diizinkan.
 - HTTPS Caddy `tls internal`: pasang sertifikat CA Caddy di HP (sertifikat pengguna dipercaya, lihat `network_security_config.xml`).
+
+## Android CI / Gradle Wrapper
+
+GitHub Actions uses Java 17 and Gradle 8.9. Because the original source archive
+did not include the Gradle Wrapper bootstrap files, the workflow generates the
+official Gradle Wrapper with `gradle wrapper --gradle-version 8.9` before
+running `./gradlew assembleDebug`. The wrapper distribution is pinned to
+Gradle 8.9 in `gradle/wrapper/gradle-wrapper.properties`.
